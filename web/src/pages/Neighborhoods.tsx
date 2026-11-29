@@ -10,17 +10,10 @@ const NEIGHBORHOOD_IMAGES: Record<(typeof NEIGHBORHOOD_IDS)[number], string> = {
   dumbo: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600',
 };
 
-export function Neighborhoods() {
+export function NeighborhoodGuide() {
   const { t } = useTranslation();
 
   return (
-    <section className="section">
-      <div className="container">
-        <div className="section-header">
-          <h1>{t('neighborhoods.title')}</h1>
-          <div className="gold-line" />
-          <p>{t('neighborhoods.subtitle')}</p>
-        </div>
         <div className="grid-3">
           {NEIGHBORHOOD_IDS.map((id) => (
             <div key={id} className="neighborhood-card">
@@ -33,7 +26,5 @@ export function Neighborhoods() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
   );
 }

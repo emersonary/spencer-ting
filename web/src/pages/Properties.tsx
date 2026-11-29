@@ -1,11 +1,23 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PropertyCard } from '../components/property/PropertyCard';
 import { AppLink } from '../components/routing/AppLink';
 import { propertyService, type Property } from '../services/property';
 
+type PropertiesTab = 'curated' | 'developments';
+
 export function Properties() {
   const { t } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tab: PropertiesTab = searchParams.get('tab') === 'developments' ? 'developments' : 'curated';
+
+  function selectTab(next: PropertiesTab) {
+    const params = new URLSearchParams(searchParams);
+    if (next === 'developments') params.set('tab', 'developments');
+    else params.delete('tab');
+    setSearchParams(params);
+  }
   const [properties, setProperties] = useState<Property[]>([]);
   const [query, setQuery] = useState('');
   const [borough, setBorough] = useState('');
@@ -31,6 +43,33 @@ export function Properties() {
           <p>{t('properties.subtitle')}</p>
         </div>
 
+        <div className="page-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'curated'}
+            className={tab === 'curated' ? 'active' : undefined}
+            onClick={() => selectTab('curated')}
+          >
+            {t('nav.curatedListings')}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'developments'}
+            className={tab === 'developments' ? 'active' : undefined}
+            onClick={() => selectTab('developments')}
+          >
+            {t('nav.newDevelopments')}
+          </button>
+        </div>
+
+        {tab === 'developments' ? (
+          <div className="properties-empty">
+            <p>{t('properties.newDevelopmentsEmpty')}</p>
+          </div>
+        ) : (
+        <>
         <div className="property-search-bar">
           <input
             type="text"
@@ -68,6 +107,8 @@ export function Properties() {
               <PropertyCard key={p.id} property={p} />
             ))}
           </div>
+        )}
+        </>
         )}
       </div>
     </section>

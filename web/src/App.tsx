@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AccountProvider, AccountWorkflow, AccountCallback } from './accounts';
 import { ScrollToTop } from './components/ScrollToTop';
 import { LanguageFromUrl } from './components/LanguageFromUrl';
@@ -9,12 +9,16 @@ import { Properties } from './pages/Properties';
 import { PropertyDetail } from './pages/PropertyDetail';
 import { MortgageCalculatorPage } from './pages/MortgageCalculator';
 import { BuyProcess, SellProcess } from './pages/Process';
-import { Neighborhoods } from './pages/Neighborhoods';
 import { Blog } from './pages/Blog';
 import { BlogDetail } from './pages/BlogDetail';
 import { Contact } from './pages/Contact';
 import { Legal } from './pages/Legal';
 import { NotFound } from './pages/NotFound';
+
+function NeighborhoodsRedirect() {
+  const location = useLocation();
+  return <Navigate to={{ pathname: '/blog/neighborhoods', search: location.search }} replace />;
+}
 
 export default function App() {
   return (
@@ -28,10 +32,12 @@ export default function App() {
             <Route path="about" element={<About />} />
             <Route path="properties" element={<Properties />} />
             <Route path="properties/:slug" element={<PropertyDetail />} />
-            <Route path="neighborhoods" element={<Neighborhoods />} />
+            <Route path="neighborhoods" element={<NeighborhoodsRedirect />} />
             <Route path="buy" element={<BuyProcess />} />
             <Route path="sell" element={<SellProcess />} />
             <Route path="blog" element={<Blog />} />
+            <Route path="blog/market-reports" element={<Blog />} />
+            <Route path="blog/neighborhoods" element={<Blog />} />
             <Route path="blog/:slug" element={<BlogDetail />} />
             <Route path="mortgage-calculator" element={<MortgageCalculatorPage />} />
             <Route path="contact" element={<Contact />} />

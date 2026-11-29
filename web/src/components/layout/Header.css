@@ -94,9 +94,17 @@
   font-family: var(--font-serif);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--color-gold);
+  letter-spacing: 0.02em;
   border: 1px solid var(--color-gold);
   border-radius: var(--radius);
+}
+
+.logo-mark-s {
+  color: var(--color-navy);
+}
+
+.logo-mark-t {
+  color: var(--color-gold);
 }
 
 .logo strong {

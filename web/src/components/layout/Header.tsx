@@ -1,27 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AppLink, AppNavLink } from '../routing/AppLink';
 import { useTranslation } from 'react-i18next';
 import { HeaderAccountMenu } from '../../accounts';
 import { BrandWordmark } from '../BrandWordmark';
 import { FairHousingBanner } from '../FairHousingBanner';
-import { blogService, type BlogPostSummary } from '../../services/blog';
 import './Header.css';
-
-const INSIGHTS_MENU_LIMIT = 8;
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [insightPosts, setInsightPosts] = useState<BlogPostSummary[]>([]);
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const location = useLocation();
   const insightsActive = location.pathname.startsWith('/blog');
 
   const leadingNav = [
     { to: '/about', label: t('nav.about') },
     { to: '/properties', label: t('nav.properties') },
-    { to: '/neighborhoods', label: t('nav.neighborhoods') },
     { to: '/buy', label: t('nav.buy') },
     { to: '/sell', label: t('nav.sell') },
   ];
@@ -29,21 +24,6 @@ export function Header() {
     { to: '/mortgage-calculator', label: t('nav.mortgage') },
     { to: '/contact', label: t('nav.contact') },
   ];
-
-  useEffect(() => {
-    let cancelled = false;
-    void blogService
-      .listPublished(i18n.language)
-      .then((posts) => {
-        if (!cancelled) setInsightPosts(posts.slice(0, INSIGHTS_MENU_LIMIT));
-      })
-      .catch(() => {
-        if (!cancelled) setInsightPosts([]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [i18n.language]);
 
   return (
     <header className="site-header">
@@ -61,7 +41,10 @@ export function Header() {
 
       <div className="container header-main">
         <AppLink to="/" className="logo" onClick={() => setMenuOpen(false)}>
-          <span className="logo-mark">ST</span>
+          <span className="logo-mark" aria-hidden="true">
+            <span className="logo-mark-s">S</span>
+            <span className="logo-mark-t">T</span>
+          </span>
           <span>
             <strong>
               <BrandWordmark />
@@ -110,23 +93,20 @@ export function Header() {
               </button>
               <ul className={`dropdown ${openDropdown === 'insights' ? 'show' : ''}`}>
                 <li>
-                  <AppNavLink to="/blog" onClick={() => setMenuOpen(false)}>
+                  <AppNavLink to="/blog" end onClick={() => setMenuOpen(false)}>
                     {t('nav.blogAll')}
                   </AppNavLink>
                 </li>
-                {insightPosts.length === 0 ? (
-                  <li>
-                    <span className="nav-dropdown-empty">{t('blog.noPosts')}</span>
-                  </li>
-                ) : (
-                  insightPosts.map((post) => (
-                    <li key={post.id}>
-                      <AppNavLink to={`/blog/${post.slug}`} onClick={() => setMenuOpen(false)}>
-                        {post.title}
-                      </AppNavLink>
-                    </li>
-                  ))
-                )}
+                <li>
+                  <AppNavLink to="/blog/market-reports" onClick={() => setMenuOpen(false)}>
+                    {t('nav.marketReports')}
+                  </AppNavLink>
+                </li>
+                <li>
+                  <AppNavLink to="/blog/neighborhoods" onClick={() => setMenuOpen(false)}>
+                    {t('nav.neighborhoods')}
+                  </AppNavLink>
+                </li>
               </ul>
             </li>
             {trailingNav.map((item) => (

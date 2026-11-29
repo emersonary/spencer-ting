@@ -17,6 +17,9 @@
     "sell": "Sell",
     "blog": "Insights",
     "blogAll": "All Insights",
+    "marketReports": "Monthly market reports",
+    "curatedListings": "Curated Listings",
+    "newDevelopments": "New Developments",
     "postsManager": "Posts manager",
     "tools": "Tools",
     "mortgage": "Property Valuations",
@@ -96,6 +99,7 @@
     "title": "Properties",
     "subtitle": "Current Corcoran exclusives and properties Spencer previously sold or rented.",
     "emptyCatalog": "Listings will appear here when they are Spencer’s current Corcoran exclusives or properties he previously sold or rented. Contact Spencer for current availability.",
+    "newDevelopmentsEmpty": "New developments will be listed here.",
     "search": "Search properties",
     "searchPlaceholder": "Neighborhood, address, or keyword...",
     "filters": "Filters",
@@ -279,7 +283,9 @@
     "subtitle": "Expert analysis on NYC real estate",
     "readMore": "Read Article",
     "noPosts": "No articles published yet.",
-    "back": "Back to Insights"
+    "back": "Back to Insights",
+    "marketReportsTitle": "Monthly market reports — Manhattan and Brooklyn",
+    "marketReportsEmpty": "Monthly market reports for Manhattan and Brooklyn will be posted here."
   },
   "contact": {
     "title": "Get in Touch",
@@ -309,6 +315,8 @@
     "title": "Legal notices",
     "subtitle": "Required disclosures for this personal agent website.",
     "equalHousing": "Equal Housing Opportunity",
+    "fairHousingLabel": "New York Fair Housing",
+    "fairHousingRead": "Read the full legal notices.",
     "fairHousingCopy": "We are committed to upholding the principles of all applicable fair housing laws.",
     "fairHousingLink": "New York Fair Housing Notice (PDF)",
     "disclaimersHeading": "Website disclaimers",

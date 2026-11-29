@@ -6,9 +6,10 @@ export function FairHousingBanner() {
 
   return (
     <p className="fair-housing-banner">
-      {t('legal.fairHousingCopy')}{' '}
+      {t('legal.fairHousingLabel')}
+      {' — '}
       <a href={FAIR_HOUSING_NOTICE_URL} target="_blank" rel="noopener noreferrer">
-        {t('legal.fairHousingLink')}
+        {t('legal.fairHousingRead')}
       </a>
     </p>
   );

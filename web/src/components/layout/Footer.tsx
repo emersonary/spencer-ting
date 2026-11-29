@@ -34,7 +34,6 @@ export function Footer() {
           <div className="footer-col">
             <h4>{t('footer.explore')}</h4>
             <AppLink to="/properties">{t('nav.properties')}</AppLink>
-            <AppLink to="/neighborhoods">{t('nav.neighborhoods')}</AppLink>
             <AppLink to="/blog">{t('nav.blog')}</AppLink>
             <AppLink to="/mortgage-calculator">{t('nav.mortgage')}</AppLink>
           </div>
